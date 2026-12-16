@@ -1,0 +1,24 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Default scan roots and generated solver case directories
+/scan/
+/scan_*/
+/scans/
+case_p*_j*/
+
+# Batch and runtime logs
+edge_mhd.*.out
+edge_mhd.*.err
+slurm-*.out
+*.log
+
+# Local editor and operating-system metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

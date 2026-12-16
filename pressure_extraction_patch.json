@@ -1,0 +1,14 @@
+{
+  "s_ped_top": 0.95,
+  "psi_ped_top": null,
+  "extraction": {
+    "pressure_header_regex": "\\bR\\s*\\[\\s*m\\s*\\]\\s*,?\\s*(?:PSI\\s*,?\\s*)?S\\s*,?\\s*P\\s*\\[\\s*Pa\\s*\\]",
+    "pressure_coordinate_column": 2,
+    "pressure_value_column": 3,
+    "pressure_coordinate": "s",
+    "pressure_scale": 1.0,
+    "pressure_unit": "Pa",
+    "current_coordinate_column": 2,
+    "current_coordinate": "s"
+  }
+}

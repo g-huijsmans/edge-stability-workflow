@@ -1,0 +1,3 @@
+# Plotting dependencies. The driver and extractor use the standard library.
+numpy
+matplotlib

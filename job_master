@@ -1,0 +1,101 @@
+#!/bin/bash
+#SBATCH --job-name=edge_mhd
+#SBATCH --partition=dcgp_fua_prod
+#SBATCH --qos=normal
+#SBATCH --account=FUPA2_MHDnoELM
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=32
+#SBATCH --time=02:00:00
+#SBATCH --output=edge_mhd.%j.out
+#SBATCH --error=edge_mhd.%j.err
+
+# Submit from the directory containing edge_mhd.py, for example:
+#   sbatch --cpus-per-task=32 job_master scan
+# Optional: split the manifest across seven independent pool allocations:
+#   sbatch --array=0-6%2 --cpus-per-task=16 job_master scan
+# Set the account, partition, walltime, and memory request for your cluster.
+# 02:00:00 is an example resource request, not a measured runtime estimate.
+# Add an appropriate --mem request after measuring peak memory per worker.
+
+set -euo pipefail
+
+fail() {
+    printf 'edge_mhd: %s\n' "$*" >&2
+    exit 2
+}
+
+[[ -n ${SLURM_JOB_ID:-} ]] || fail "Submit this file with sbatch. For a local run, use python3 edge_mhd.py run."
+
+# Slurm executes a spooled copy of this script. BASH_SOURCE therefore does not
+# reliably locate the accompanying Python files. Use the submission directory.
+submit_dir=${SLURM_SUBMIT_DIR:-$PWD}
+project_dir=${EDGE_PROJECT_DIR:-$submit_dir}
+cd -- "$submit_dir"
+driver="$project_dir/edge_mhd.py"
+[[ -f $driver ]] || fail "Cannot find $driver; submit from the project directory or set EDGE_PROJECT_DIR."
+
+scan_root=${1:-scan}
+if (($# > 0)); then
+    shift
+fi
+
+allocated=${SLURM_CPUS_PER_TASK:-}
+[[ $allocated =~ ^[1-9][0-9]*$ ]] || fail "SLURM_CPUS_PER_TASK must specify the CPUs assigned to this pool."
+workers=${EDGE_WORKERS:-$allocated}
+[[ $workers =~ ^[1-9][0-9]*$ ]] || fail "EDGE_WORKERS must be a positive integer."
+((workers <= allocated)) || fail "EDGE_WORKERS=$workers exceeds the $allocated allocated CPUs."
+[[ ${SLURM_NNODES:-1} == 1 ]] || fail "This local pool requires a single node. Use an array for several allocations."
+[[ ${SLURM_NTASKS:-1} == 1 ]] || fail "Request one Slurm task with multiple CPUs for the Python controller."
+
+chunk_args=()
+if [[ -n ${SLURM_ARRAY_TASK_ID:-} ]]; then
+    array_count=${SLURM_ARRAY_TASK_COUNT:-}
+    array_index=$SLURM_ARRAY_TASK_ID
+    array_min=${SLURM_ARRAY_TASK_MIN:-}
+    array_max=${SLURM_ARRAY_TASK_MAX:-}
+    [[ $array_count =~ ^[1-9][0-9]*$ && $array_index =~ ^[0-9]+$ && $array_max =~ ^[0-9]+$ ]] || fail "Incomplete Slurm array metadata."
+    [[ $array_min == 0 ]] || fail "Use a zero-based contiguous array, for example --array=0-6."
+    ((10#$array_max + 1 == array_count && 10#$array_index < array_count)) || fail "Use a zero-based contiguous array, for example --array=0-6."
+    chunk_args=(--chunk-count "$array_count" --chunk-index "$array_index")
+fi
+
+# Environment setup: the module names below are retained from your original
+# template. Review them against the libraries used to build your executables.
+# EDGE_MODULE_SETUP=/absolute/path/setup.sh replaces this module block.
+# EDGE_SKIP_MODULES=1 uses an environment that you have already prepared.
+if [[ ${EDGE_SKIP_MODULES:-0} == 1 ]]; then
+    :
+elif [[ -n ${EDGE_MODULE_SETUP:-} ]]; then
+    [[ -f $EDGE_MODULE_SETUP ]] || fail "Cannot find EDGE_MODULE_SETUP=$EDGE_MODULE_SETUP."
+    # shellcheck source=/dev/null
+    source "$EDGE_MODULE_SETUP"
+else
+    command -v module >/dev/null 2>&1 || fail "The module command is unavailable; set EDGE_MODULE_SETUP or prepare the environment and set EDGE_SKIP_MODULES=1."
+    module purge
+    module load intel-oneapi-compilers/2023.2.4
+    module load intel-oneapi-mpi/
+    module load intel-oneapi-mkl/2024.0.0--intel-oneapi-mpi--2021.12.1
+    module load hdf5/1.14.3--intel-oneapi-mpi--2021.12.1--oneapi--2024.1.0
+    module load parmetis/4.0.3--intel-oneapi-mpi--2021.12.1--oneapi--2024.1.0
+    module load metis/5.1.0--oneapi--2024.1.0
+fi
+
+ulimit -s unlimited
+export OMP_STACKSIZE=256m
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export OMP_DYNAMIC=FALSE
+export MKL_DYNAMIC=FALSE
+
+printf 'Running %s with %s workers on %s allocated CPUs\n' "$scan_root" "$workers" "$allocated"
+if ((${#chunk_args[@]})); then
+    printf 'Array chunk %s of %s\n' "$array_index" "$array_count"
+fi
+
+# The pool is launched directly in the single-node batch allocation. Do not
+# wrap it in a one-CPU srun step: its serial subprocesses must be able to use
+# the complete allocated CPU set. exec forwards scheduler signals to Python.
+exec "${EDGE_PYTHON:-python3}" "$driver" run --root "$scan_root" --workers "$workers" "${chunk_args[@]}" "$@"

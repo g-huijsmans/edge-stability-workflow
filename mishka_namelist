@@ -1,0 +1,378 @@
+&NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -1,
+  VSHIFT(1) = (0.01,0.00),
+  VSHIFT(2) = (0.003,0.00),
+  VSHIFT(3) = (0.001,0.00),
+  VSHIFT(4) = (0.0003,0.00),
+  VSHIFT(5) = (0.0001,0.00),
+  VSHIFT(6) = (0.00003,0.00),
+  VSHIFT(7) = (0.00001,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+&NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -2,
+  VSHIFT(1) = (0.01,0.00),
+  VSHIFT(2) = (0.003,0.00),
+  VSHIFT(3) = (0.001,0.00),
+  VSHIFT(4) = (0.0003,0.00),
+  VSHIFT(5) = (0.0001,0.00),
+  VSHIFT(6) = (0.00003,0.00),
+  VSHIFT(7) = (0.00001,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+&NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -4,
+  VSHIFT(1) = (0.03,0.00),
+  VSHIFT(2) = (0.01,0.00),
+  VSHIFT(3) = (0.003,0.00),
+  VSHIFT(4) = (0.001,0.00),
+  VSHIFT(5) = (0.0003,0.00),
+  VSHIFT(6) = (0.0001,0.00),
+  VSHIFT(7) = (0.00003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -6,
+  VSHIFT(1) = (0.03,0.00),
+  VSHIFT(2) = (0.01,0.00),
+  VSHIFT(3) = (0.003,0.00),
+  VSHIFT(4) = (0.001,0.00),
+  VSHIFT(5) = (0.0003,0.00),
+  VSHIFT(6) = (0.0001,0.00),
+  VSHIFT(7) = (0.00003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -8,
+  VSHIFT(1) = (0.1,0.00),
+  VSHIFT(2) = (0.03,0.00),
+  VSHIFT(3) = (0.01,0.00),
+  VSHIFT(4) = (0.003,0.00),
+  VSHIFT(5) = (0.001,0.00),
+  VSHIFT(6) = (0.0003,0.00),
+  VSHIFT(7) = (0.0001,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+&NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -10,
+  VSHIFT(1) = (0.1,0.00),
+  VSHIFT(2) = (0.03,0.00),
+  VSHIFT(3) = (0.01,0.00),
+  VSHIFT(4) = (0.003,0.00),
+  VSHIFT(5) = (0.001,0.00),
+  VSHIFT(6) = (0.0003,0.00),
+  VSHIFT(7) = (0.0001,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+&NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -12,
+  VSHIFT(1) = (0.1,0.00),
+  VSHIFT(2) = (0.03,0.00),
+  VSHIFT(3) = (0.01,0.00),
+  VSHIFT(4) = (0.003,0.00),
+  VSHIFT(5) = (0.001,0.00),
+  VSHIFT(6) = (0.0003,0.00),
+  VSHIFT(7) = (0.0001,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -14,
+  VSHIFT(1) = (0.3,0.00),
+  VSHIFT(2) = (0.1,0.00),
+  VSHIFT(3) = (0.03,0.00),
+  VSHIFT(4) = (0.01,0.00),
+  VSHIFT(5) = (0.003,0.00),
+  VSHIFT(6) = (0.001,0.00),
+  VSHIFT(7) = (0.0003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -16,
+  VSHIFT(1) = (0.3,0.00),
+  VSHIFT(2) = (0.1,0.00),
+  VSHIFT(3) = (0.03,0.00),
+  VSHIFT(4) = (0.01,0.00),
+  VSHIFT(5) = (0.003,0.00),
+  VSHIFT(6) = (0.001,0.00),
+  VSHIFT(7) = (0.0003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -18,
+  VSHIFT(1) = (0.3,0.00),
+  VSHIFT(2) = (0.1,0.00),
+  VSHIFT(3) = (0.03,0.00),
+  VSHIFT(4) = (0.01,0.00),
+  VSHIFT(5) = (0.003,0.00),
+  VSHIFT(6) = (0.001,0.00),
+  VSHIFT(7) = (0.0003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -20,
+  VSHIFT(1) = (0.3,0.00),
+  VSHIFT(2) = (0.1,0.00),
+  VSHIFT(3) = (0.03,0.00),
+  VSHIFT(4) = (0.01,0.00),
+  VSHIFT(5) = (0.003,0.00),
+  VSHIFT(6) = (0.001,0.00),
+  VSHIFT(7) = (0.0003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -30,
+  VSHIFT(1) = (0.3,0.00),
+  VSHIFT(2) = (0.1,0.00),
+  VSHIFT(3) = (0.03,0.00),
+  VSHIFT(4) = (0.01,0.00),
+  VSHIFT(5) = (0.003,0.00),
+  VSHIFT(6) = (0.001,0.00),
+  VSHIFT(7) = (0.0003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -40,
+  VSHIFT(1) = (0.3,0.00),
+  VSHIFT(2) = (0.1,0.00),
+  VSHIFT(3) = (0.03,0.00),
+  VSHIFT(4) = (0.01,0.00),
+  VSHIFT(5) = (0.003,0.00),
+  VSHIFT(6) = (0.001,0.00),
+  VSHIFT(7) = (0.0003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,    SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN
+  MODE=4, NLTORE = .T., IAS=1
+  NG=201,
+  IFAST=1,
+  RFOUR(1)=15.,
+  VFOUR(1)=10.,
+  q0zyl=-1.,
+  NTOR = -50,
+  VSHIFT(1) = (0.3,0.00),
+  VSHIFT(2) = (0.1,0.00),
+  VSHIFT(3) = (0.03,0.00),
+  VSHIFT(4) = (0.01,0.00),
+  VSHIFT(5) = (0.003,0.00),
+  VSHIFT(6) = (0.001,0.00),
+  VSHIFT(7) = (0.0003,0.00),
+  NSHIFT= 7
+  SBEGIN=0.5
+  IEQ = 2, DSURF=0., DSURF1=0.,
+  ALPHIN = 1.0,
+  SIG1 =0.05,   SIG2 =99.,
+  XR1 = 0.99,   XR2 =999.,
+  RWALL =1.5,   IVAC=1
+  NVPSI = 101, NGV = 101,
+  SIGV = 0.05,
+ &END
+ &NEWLAN    &END
+
+ &NEWRUN  MODE=0 &END
+ &NEWLAN    &END
